@@ -34,4 +34,8 @@
 
 ## 全新克隆验证
 
-（待填：克隆 HEAD 后 bash setup.sh 的实测结果。）
+- 克隆目录：`~/.tmp-2212-clone-verify`（家目录临时目录，验完已删；未用 /tmp）。
+- 克隆 HEAD：89406ca64a7c8e15bb3050d1bdfdcd336a5dc10a（与远端一致）。
+- 全新克隆后 `bash setup.sh` 实测 SELFTEST: PASS（pytest 70 passed in 0.16s，
+  MUTATION CHECK: PASS，MANIFEST 26/26 OK；见 2212-clone-verify-20261127.log）。
+- 第二笔提交只改 ACCEPTANCE-EVIDENCE.md 本节与重算的 MANIFEST，本地重跑 SELFTEST: PASS。
