@@ -1,0 +1,46 @@
+PY=.venv/bin/python (Python 3.12.3)
+TEST_PY=.venv/bin/python (pytest 9.2.0)
+=== 1/4 生成 20 篇虚构文章的摘要结果 ===
+wrote /home/hatch/workspace/goals/20/hidden_files/bid-optimize-20261127/2212-build/data/summaries.json (20 summaries, all ok)
+wrote examples/summary-A01.md
+=== 2/4 自测 pytest ===
+......................................................................   [100%]
+70 passed in 0.13s
+=== 3/4 变异自证（应 MUTATION CHECK: PASS）===
+=== A 相：原样 pytest ===
+A 相：PASS (70 passed in 0.11s)
+M1（src/intel_summary/validate.py 变异）：pytest 应失败，实际 FAIL (4 failed, 1 passed in 0.10s)
+M2（src/intel_summary/client.py 变异）：pytest 应失败，实际 FAIL (2 failed, 3 passed in 0.06s)
+M3（src/intel_summary/schema.py 变异）：pytest 应失败，实际 FAIL (1 failed, 26 passed in 0.09s)
+=== C 相：原文件未变 + 重跑 pytest ===
+C 相：原文件 SHA256 未变
+C 相：PASS (70 passed in 0.08s)
+MUTATION CHECK: PASS
+=== 4/4 核对 MANIFEST ===
+.github/workflows/ci.yml: OK
+.gitignore: OK
+ACCEPTANCE-EVIDENCE.md: OK
+README.md: OK
+data/articles.json: OK
+data/summaries.json: OK
+evidence/mutation-20261127.log: OK
+evidence/pytest-20261127.log: OK
+examples/summary-A01.md: OK
+prompts/intel.summary.v1.md: OK
+requirements.txt: OK
+scripts/generate_summaries.py: OK
+scripts/make_manifest.py: OK
+scripts/mutation_check.py: OK
+setup.sh: OK
+src/intel_summary/__init__.py: OK
+src/intel_summary/client.py: OK
+src/intel_summary/mock_llm.py: OK
+src/intel_summary/schema.py: OK
+src/intel_summary/validate.py: OK
+tests/conftest.py: OK
+tests/test_ac1_length_schema.py: OK
+tests/test_ac2_url_retry.py: OK
+tests/test_ac3_refs.py: OK
+tests/test_ac4_no_source_url.py: OK
+tests/test_prompt.py: OK
+SELFTEST: PASS
